@@ -83,6 +83,41 @@ cd student-app && npm install && npm run dev   # :5173
 cd admin-app   && npm install && npm run dev   # :5174
 ```
 
+## Deploying to Vercel
+
+Create **two** Vercel projects — one for `student-app`, one for `admin-app`.
+Each `vercel.json` already contains the SPA rewrite so React Router deep links
+(e.g. `/courses/slug`, `/learn/slug`) work after a refresh.
+
+Without GitHub, deploy each folder from the CLI:
+
+```bash
+cd student-app && npx vercel       # first deploy prompts for login/settings
+cd admin-app   && npx vercel
+```
+
+Set these Environment Variables in each Vercel project
+(**Settings → Environment Variables**, or `npx vercel env add <NAME>`):
+
+| Variable | Student app | Admin app |
+|---|---|---|
+| `VITE_SUPABASE_URL` | yes | yes |
+| `VITE_SUPABASE_ANON_KEY` | yes | yes |
+| `VITE_VIDEO_FUNCTION_NAME` = `dynamic-processor` | yes | — |
+| `VITE_PAYMENT_FUNCTION_NAME` = `clever-service` | yes | — |
+
+Use the same values as your local `.env.local` (never the service-role key).
+Redeploy after adding variables.
+
+Then update Supabase → **Authentication → URL Configuration**:
+
+- Site URL: `https://<your-student-app>.vercel.app`
+- Redirect URLs: add `https://<your-student-app>.vercel.app/**` and
+  `https://<your-admin-app>.vercel.app/**`
+
+The Edge Functions and Razorpay webhook stay on the Supabase domain — no change
+needed there.
+
 ## Manual setup required from you
 
 The code is complete. These steps happen in the Supabase and Razorpay
