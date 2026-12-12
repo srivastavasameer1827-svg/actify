@@ -42,7 +42,7 @@ export default function App() {
           <Route path="/checkout/:slug" element={<CheckoutPage />} />
           <Route path="/announcements" element={<AnnouncementsPage />} />
 
-          <Route element={<ProtectedRoute allow={['student']} />}>
+          <Route element={<ProtectedRoute allow={['student', 'admin', 'super_admin']} />}>
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/my-courses" element={<MyCoursesPage />} />
             <Route path="/learn/:slug" element={<LearnPage />} />
