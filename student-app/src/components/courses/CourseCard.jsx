@@ -38,10 +38,7 @@ export default function CourseCard({ course }) {
           <p className="mt-2 line-clamp-2 text-sm text-slate-400">{course.summary}</p>
         )}
 
-        <div className="mt-auto flex items-center justify-between pt-5">
-          <span className="text-sm text-slate-400">
-            {course.teachers?.full_name || 'Instructor TBA'}
-          </span>
+        <div className="mt-auto flex items-center justify-end pt-5">
           <span className="font-semibold text-slate-100">
             {course.price_cents === 0
               ? 'Free'

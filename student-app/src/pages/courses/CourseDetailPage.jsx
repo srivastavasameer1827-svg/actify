@@ -123,10 +123,6 @@ export default function CourseDetailPage() {
             </p>
             <div className="mt-4 space-y-2 border-t border-slate-800 pt-4 text-sm text-slate-400">
               <p>Duration: {formatDuration(course.duration_minutes)}</p>
-              <p>
-                Instructor:{' '}
-                <span className="text-slate-200">{course.teachers?.full_name || 'To be announced'}</span>
-              </p>
               <p>{videos.length} lesson{videos.length === 1 ? '' : 's'} accessible</p>
             </div>
 
@@ -166,19 +162,6 @@ export default function CourseDetailPage() {
               </div>
             )}
 
-            {course.teachers?.avatar_url && (
-              <div className="mt-6 flex items-center gap-3 border-t border-slate-800 pt-5">
-                <img
-                  src={course.teachers.avatar_url}
-                  alt=""
-                  className="h-10 w-10 rounded-full object-cover"
-                />
-                <div>
-                  <p className="text-sm font-medium">{course.teachers.full_name}</p>
-                  <p className="text-xs text-slate-500">Instructor</p>
-                </div>
-              </div>
-            )}
           </div>
         </aside>
       </div>

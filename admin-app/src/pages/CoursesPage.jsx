@@ -13,7 +13,6 @@ import { useAsync } from '../hooks/useAsync'
 import {
   deleteCourse,
   listCourses,
-  listTeachers,
   saveCourse,
   uploadThumbnail,
 } from '../services/admin'
@@ -37,16 +36,12 @@ const emptyForm = {
   currency: 'INR',
   duration: '',
   level: 'Beginner',
-  teacherId: '',
   status: 'draft',
   thumbnailUrl: '',
 }
 
 export default function CoursesPage() {
-  const { data, loading, error, refetch } = useAsync(async () => {
-    const [courses, teachers] = await Promise.all([listCourses(), listTeachers()])
-    return { courses, teachers }
-  }, [])
+  const { data, loading, error, refetch } = useAsync(() => listCourses(), [])
 
   const [form, setForm] = useState(emptyForm)
   const [modalOpen, setModalOpen] = useState(false)
@@ -55,8 +50,7 @@ export default function CoursesPage() {
   const [uploading, setUploading] = useState(false)
   const [deleting, setDeleting] = useState(null)
 
-  const courses = data?.courses ?? []
-  const teachers = data?.teachers ?? []
+  const courses = data ?? []
 
   function openCreate() {
     setForm(emptyForm)
@@ -76,7 +70,6 @@ export default function CoursesPage() {
       currency: course.currency || 'INR',
       duration: course.duration_minutes ? String(course.duration_minutes) : '',
       level: course.level || 'Beginner',
-      teacherId: course.teacher_id || '',
       status: course.status || 'draft',
       thumbnailUrl: course.thumbnail_url || '',
     })
@@ -126,7 +119,6 @@ export default function CoursesPage() {
         currency: form.currency,
         duration_minutes: Math.round(Number(form.duration || 0)),
         level: form.level,
-        teacher_id: form.teacherId || null,
         status: form.status,
         thumbnail_url: form.thumbnailUrl || null,
       })
@@ -209,14 +201,6 @@ export default function CoursesPage() {
             <Select id="course-level" label="Level" value={form.level} onChange={(e) => update('level', e.target.value)} options={['Beginner', 'Intermediate', 'Advanced'].map((v) => ({ value: v, label: v }))} />
             <Select id="course-status" label="Status" value={form.status} onChange={(e) => update('status', e.target.value)} options={['draft', 'published', 'archived'].map((v) => ({ value: v, label: v }))} />
           </div>
-
-          <Select
-            id="course-teacher"
-            label="Instructor"
-            value={form.teacherId}
-            onChange={(e) => update('teacherId', e.target.value)}
-            options={[{ value: '', label: 'No instructor' }, ...teachers.map((teacher) => ({ value: teacher.id, label: teacher.full_name }))]}
-          />
 
           <div className="space-y-1.5">
             <label htmlFor="course-thumbnail" className="block text-sm font-medium text-slate-300">Thumbnail</label>

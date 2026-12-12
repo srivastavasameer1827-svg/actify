@@ -94,6 +94,10 @@ dashboards, not in this repository.
    - `0003_super_admin_functions.sql` — run as a **separate** query after 0002
    - `0004_purchase_completion.sql`
    - `0005_storage_policies.sql` — required for admin uploads to Storage
+   - `0006_remove_teachers.sql` — removes the unused teacher concept
+
+   Instructor/teacher records have been removed: **admins add and manage
+   courses directly**, and no teacher data is required.
 
 2. **Check the Storage buckets** exist and are configured correctly:
    - `course-videos` — **private** (lesson videos are served only via signed URLs)

@@ -13,7 +13,6 @@ const EnrollmentsPage = lazy(() => import('./pages/EnrollmentsPage'))
 const PlaylistsPage = lazy(() => import('./pages/PlaylistsPage'))
 const PurchasesPage = lazy(() => import('./pages/PurchasesPage'))
 const StudentsPage = lazy(() => import('./pages/StudentsPage'))
-const TeachersPage = lazy(() => import('./pages/TeachersPage'))
 const TopicsPage = lazy(() => import('./pages/TopicsPage'))
 const VideosPage = lazy(() => import('./pages/VideosPage'))
 
@@ -37,7 +36,6 @@ export default function App() {
           <Route element={<AdminLayout />}>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/courses" element={<CoursesPage />} />
-            <Route path="/teachers" element={<TeachersPage />} />
             <Route path="/topics" element={<TopicsPage />} />
             <Route path="/playlists" element={<PlaylistsPage />} />
             <Route path="/videos" element={<VideosPage />} />

@@ -58,9 +58,6 @@ export default function MyCoursesPage() {
                     </div>
                     <div className="flex flex-1 flex-col p-5">
                       <h2 className="text-lg font-semibold">{course?.title || 'Course'}</h2>
-                      {course?.teachers?.full_name && (
-                        <p className="mt-1 text-sm text-slate-500">{course.teachers.full_name}</p>
-                      )}
                       <div className="mt-auto pt-5">
                         <div className="flex justify-between text-xs text-slate-400">
                           <span>{completed}/{total} lessons complete</span>

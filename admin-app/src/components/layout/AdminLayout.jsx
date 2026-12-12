@@ -8,7 +8,6 @@ const sections = [
     label: 'Content',
     links: [
       { to: '/courses', label: 'Courses' },
-      { to: '/teachers', label: 'Teachers' },
       { to: '/topics', label: 'Topics' },
       { to: '/playlists', label: 'Playlists' },
       { to: '/videos', label: 'Videos' },

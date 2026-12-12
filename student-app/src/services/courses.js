@@ -2,8 +2,7 @@ import { isSupabaseConfigured, supabase } from '../lib/supabase'
 
 const COURSE_COLUMNS = `
   id, title, slug, summary, thumbnail_url, price_cents, currency,
-  duration_minutes, level, created_at, teacher_id,
-  teachers ( full_name, avatar_url )
+  duration_minutes, level, created_at
 `
 
 // RLS already hides unpublished courses; the explicit filter keeps queries clear.

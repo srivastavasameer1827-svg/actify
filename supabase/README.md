@@ -12,6 +12,7 @@ Both apps connect to this one backend. Browser clients only ever receive the
 | `migrations/0003_super_admin_functions.sql` | Step 2/2: role helpers and role-change guard (run separately after 0002) |
 | `migrations/0004_purchase_completion.sql` | Server-only atomic purchase + enrollment function |
 | `migrations/0005_storage_policies.sql` | Storage RLS: admin-only uploads, public thumbnails, private videos |
+| `migrations/0006_remove_teachers.sql` | Drops the unused teacher table and `courses.teacher_id` |
 | `functions/` | Edge Functions (order creation, verification, webhook) — Phase 9 |
 | `seed/` | Intentionally empty: no dummy data is shipped as a backend |
 

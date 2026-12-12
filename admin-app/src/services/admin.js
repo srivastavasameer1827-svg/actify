@@ -50,11 +50,6 @@ export const listCourses = () => list('courses', 'id, title, slug, price_cents, 
 export const saveCourse = (payload) => save('courses', payload)
 export const deleteCourse = (id) => remove('courses', id)
 
-// Teachers ------------------------------------------------------------------
-export const listTeachers = () => list('teachers', 'id, full_name, headline, bio, avatar_url, created_at')
-export const saveTeacher = (payload) => save('teachers', payload)
-export const deleteTeacher = (id) => remove('teachers', id)
-
 // Course topics -------------------------------------------------------------
 export const listTopics = () => list('course_topics', 'id, course_id, name, created_at')
 export const saveTopic = (payload) => save('course_topics', payload)

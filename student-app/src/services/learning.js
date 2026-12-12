@@ -6,8 +6,7 @@ export async function listMyEnrollments() {
     .from('enrollments')
     .select(`
       id, enrolled_at,
-      courses ( id, slug, title, summary, thumbnail_url, duration_minutes,
-                teachers ( full_name ) )
+      courses ( id, slug, title, summary, thumbnail_url, duration_minutes )
     `)
     .order('enrolled_at', { ascending: false })
   if (error) throw error
